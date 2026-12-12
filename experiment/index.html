@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tower judgments</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #202b3d; background: #f1f4f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 780px; margin: 36px auto; padding: clamp(16px, 5vw, 40px); background: #fff;
+      border: 1px solid #d9e0ea; border-radius: 16px; }
+    h1, h2 { line-height: 1.2; margin: 0 0 12px; }
+    h1 { font-size: clamp(26px, 5vw, 36px); }
+    h2 { font-size: 20px; margin-top: 24px; }
+    p { line-height: 1.55; }
+    canvas, #practice-view { display: block; width: 100%; height: auto; background: #f7f9fc;
+      border: 1px solid #d9e0ea; border-radius: 10px; }
+    #practice-view[hidden] { display: none; }
+    #tower-view { max-height: 46vh; object-fit: contain; }
+    button { border: 0; border-radius: 8px; padding: 11px 16px; font: inherit;
+      font-weight: 650; background: #244989; color: #fff; cursor: pointer; min-height: 44px; }
+    button:disabled { background: #657386; cursor: default; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #234f9a; outline-offset: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+    .progress { font-size: .9rem; color: #526278; }
+    .scale { display: flex; justify-content: space-between; gap: 12px; color: #526278; }
+    .rating { display: block; font-weight: 650; margin-top: 16px; }
+    input[type="range"] { width: 100%; accent-color: #244989; }
+    output { font-variant-numeric: tabular-nums; }
+    @media (max-width: 820px) { main { margin: 16px; } }
+  </style>
+  <script src="study.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Tower judgments</h1>
+    <p id="status" class="progress" role="status">Loading study…</p>
+
+    <section id="ramp" hidden aria-labelledby="ramp-title">
+      <h2 id="ramp-title" tabindex="-1">Try the blocks</h2>
+      <p>Click release and let the block go!</p>
+      <canvas id="ramp-view" width="680" height="260" aria-label="A block resting on an inclined ramp"></canvas>
+      <div class="controls">
+        <button id="release" type="button">Release block</button>
+        <button id="next-ramp" type="button" hidden>Next ramp</button>
+      </div>
+    </section>
+
+    <section id="practice" hidden aria-labelledby="practice-title">
+      <h2 id="practice-title" tabindex="-1">Watch a practice tower</h2>
+      <p>The blocked outlined in blue will be removed. Watch where the other blocks end up, specifically on or off the table.</p>
+      <img id="practice-view" width="680" height="365" hidden alt="Simulated tower after the highlighted block is removed">
+      <div class="controls">
+        <button id="play-practice" type="button">Watch example</button>
+        <button id="next-practice" type="button" disabled>Start tower tasks</button>
+      </div>
+    </section>
+
+    <section id="tower" hidden aria-labelledby="tower-title">
+      <h2 id="tower-title" tabindex="-1">Judge the tower</h2>
+      <p>Imagine that the block outlined in blue is removed. How responsible is it for keeping the other blocks on the table?</p>
+      <canvas id="tower-view" width="680" height="390" aria-label="Tower on a table with the target block outlined in blue"></canvas>
+      <form id="rating-form">
+        <label class="rating" for="rating">Responsibility <output id="value" for="rating">50</output></label>
+        <input id="rating" type="range" min="0" max="100" value="50">
+        <div class="scale"><span>0 · Not responsible at all</span><span>100 · Completely responsible</span></div>
+        <div class="controls"><button id="next-tower" type="submit">Submit rating</button></div>
+      </form>
+    </section>
+
+    <section id="check" hidden aria-labelledby="check-title">
+      <h2 id="check-title" tabindex="-1">One last ramp</h2>
+      <p>If you released this block, would it start sliding?</p>
+      <canvas id="check-view" width="680" height="260" aria-label="A block on a new ramp"></canvas>
+      <div class="controls">
+        <button id="slides" type="button">Yes</button>
+        <button id="stays" type="button">No</button>
+      </div>
+    </section>
+
+    <section id="done" hidden aria-labelledby="done-title">
+      <h2 id="done-title" tabindex="-1">Finished</h2>
+      <p>Download the response file!</p>
+      <button id="download" type="button">Download responses</button>
+    </section>
+  </main>
+</body>
+</html>
